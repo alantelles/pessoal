@@ -6,7 +6,7 @@
    ===================================================================== */
 
 const SITE_PROFILE = {
-  brand: "alantelles.com",
+  brand: "Alan Telles",
   name: "Alan Telles",
   eyebrow: "Portfólio",
   headline: "Sistemas para a vida real.",

@@ -1,9 +1,23 @@
 # Pasta de imagens
 
-Coloque aqui as capturas de tela (prints) dos seus sites, de preferência na proporção **16:9** (ex: `1280x720` px) para encaixar perfeitamente nos cards e no modal.
+Organize as imagens criando uma subpasta com o **mesmo `id` do projeto** definido em `../js/projects.js`:
 
-Depois, em `../js/projects.js`, basta preencher o campo `image`:
+```text
+images/
+└── caderno-de-rotas/
+    ├── teste-1.svg
+    ├── teste-2.svg
+    └── teste-3.svg
+```
+
+Depois, em `../js/projects.js`, basta informar **apenas o nome do arquivo** em `image` e em `gallery`:
 
 ```js
-image: "images/nome-do-seu-print.png"
+{
+  id: "caderno-de-rotas",
+  image: "teste-1.svg",
+  gallery: [
+    { src: "teste-1.svg", caption: "Descrição da primeira imagem." }
+  ]
+}
 ```

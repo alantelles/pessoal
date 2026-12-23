@@ -6,39 +6,39 @@
    ===================================================================== */
 
 const SITE_PROFILE = {
-  brand: "alan.dev",
+  brand: "alantelles.com",
   name: "Alan Telles",
-  eyebrow: "Portfólio & Arquivo",
-  headline: "Sites feitos com foco em simplicidade e boa leitura.",
-  bio: "Um resumo rápido sobre mim e a coleção de páginas que desenvolvi e mantenho no ar. Clique em qualquer projeto abaixo para ver mais detalhes.",
-  footerNote: "© 2026 · Feito com HTML, CSS e JS puro.",
+  eyebrow: "Portfólio",
+  headline: "Sistemas para a vida real.",
+  bio: "Um resumo rápido sobre mim e a coleção de sistemas que desenvolvi e mantenho. Clique em qualquer projeto abaixo para ver mais detalhes.",
+  footerNote: "© 2026 · Feito com HTML, CSS e JS.",
   links: [
-    { label: "GitHub ↗", url: "https://github.com/seu-usuario" },
-    { label: "LinkedIn ↗", url: "https://linkedin.com/in/seu-usuario" },
-    { label: "Email ↗", url: "mailto:seu-email@exemplo.com" }
+    { label: "GitHub ↗", url: "https://github.com/alantelles" },
+    { label: "LinkedIn ↗", url: "https://linkedin.com/in/alantelles" },
   ]
 };
 
 /*
   TEMPLATE DE PROJETO (copie e cole dentro de PROJECTS):
+  Salve as imagens do projeto em: images/<id>/
 
   {
-    id: "identificador-unico",
+    id: "identificador-unico", // também é o nome da pasta em images/
     title: "Nome do Site",
     year: "2026",
     status: "No ar", // Ex: "No ar", "Em desenvolvimento", "Arquivado" (opcional)
     tagline: "Resumo curto em uma frase para aparecer no card.",
     description: "Descrição mais completa que aparece ao clicar no card.",
     role: "Design e desenvolvimento", // opcional
-    image: "images/meu-site.png", // capa do card (deixe "" para usar a capa automática em verde)
+    image: "capa.png", // apenas o nome do arquivo dentro de images/<id>/ (ou "" para capa automática)
     // Galeria opcional no modal: cada imagem pode ter uma descrição própria
     gallery: [
       {
-        src: "images/meu-site-1.png",
+        src: "tela-1.png", // apenas o nome do arquivo dentro de images/<id>/
         caption: "Descrição da primeira imagem (ex: tela inicial)."
       },
       {
-        src: "images/meu-site-2.png",
+        src: "tela-2.png",
         caption: "Descrição da segunda imagem (ex: detalhe de uma seção)."
       }
     ],
@@ -50,59 +50,39 @@ const SITE_PROFILE = {
 
 const PROJECTS = [
   {
-    id: "caderno-de-rotas",
-    title: "Caderno de Rotas",
+    id: "vamp",
+    title: "Vamp - Virtual Arranger Multitrack Player",
     year: "2026",
     status: "No ar",
-    tagline: "Guia leve de trilhas e paradas de café no interior.",
+    tagline: "Player multitrack com função de arranjador virtual.",
     description:
-      "Mapa interativo pensado para explorar cidades pequenas a pé, com anotações manuais, tempo estimado e dicas honestas de parada. Substitua este exemplo pelos dados reais do seu primeiro site.",
-    role: "Design e desenvolvimento",
-    image: "images/teste-1.svg",
+      "Aplicativo web para tocar e organizar faixas de áudio em tempo real. Permite controlar volume, panorâmica e efeitos de cada faixa. Pode ter a  execução de trechos do arranjo controlada pela tela, com sincronia musical de execução fazendo a função de um teclado arranjador. Visual e operação otimizada para mobile. PWA: Pode ser instalado como um aplicativo.",
+    role: "Música e performance ao vivo",
+    image: "logo.png",
     gallery: [
       {
-        src: "images/teste-1.svg",
-        caption: "Primeira imagem de teste: visão geral da página inicial e destaque do projeto."
+        src: "mixer.png",
+        caption: "Visão geral do mixer multitrack com controles de volume e faixa em tempo real."
       },
       {
-        src: "images/teste-2.svg",
-        caption: "Segunda imagem de teste: área de listagem com filtros e leitura limpa."
+        src: "editor-projetos.png",
+        caption: "Editor de projetos para organizar as faixas e estruturar o arranjo."
       },
       {
-        src: "images/teste-3.svg",
-        caption: "Terceira imagem de teste: adaptação do layout para telas menores."
+        src: "adapatativo.png",
+        caption: "Interface adaptativa ajustando os controles a diferentes tamanhos de tela."
+      },
+      {
+        src: "mixer-mobile.png",
+        caption: "Versão mobile do mixer para ajustes rápidos direto pelo celular."
+      },
+      {
+        src: "pads-control-mobile.png",
+        caption: "Controle de pads no mobile para disparar trechos do arranjo durante a execução."
       }
     ],
-    tags: ["Astro", "Tailwind", "Mapa"],
-    url: "https://exemplo.com",
-    repo: "https://github.com/seu-usuario/caderno-de-rotas"
-  },
-  {
-    id: "pausa-timer",
-    title: "Pausa Timer",
-    year: "2025",
-    status: "No ar",
-    tagline: "Timer de foco silencioso com histórico diário local.",
-    description:
-      "Aplicação web sem login nem distrações. Salva os ciclos direto no navegador com visual calmo para sessões longas de estudo ou trabalho. Substitua este bloco quando adicionar seus projetos.",
-    role: "Projeto pessoal",
-    image: "",
-    tags: ["React", "TypeScript"],
-    url: "https://exemplo.com",
-    repo: ""
-  },
-  {
-    id: "acervo-vinyl",
-    title: "Acervo Vinyl",
-    year: "2025",
-    status: "Arquivado",
-    tagline: "Estante digital de discos favoritos e resenhas curtas.",
-    description:
-      "Catálogo inspirado em fichas de loja de música. Permite filtrar por década, humor e estilo usando apenas um arquivo simples de dados. Exemplo pronto para você editar.",
-    role: "Design e código",
-    image: "",
-    tags: ["HTML/CSS", "JavaScript"],
-    url: "",
-    repo: "https://github.com/seu-usuario/acervo-vinyl"
+    tags: ["Angular", "Tone.js", "PWA", "Música", "Live"],
+    url: "https://alantelles.github.io/multichannel-player/#/",
+    repo: "https://github.com/alantelles/multichannel-player"
   }
 ];

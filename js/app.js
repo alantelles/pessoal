@@ -16,9 +16,20 @@
       .replaceAll("'", "&#39;");
   }
 
+  function resolveProjectImage(project, filename) {
+    if (!filename) return "";
+    const value = String(filename).trim();
+    if (!value) return "";
+    if (/^(https?:)?\/\//i.test(value) || value.startsWith("data:") || value.startsWith("/") || value.includes("/")) {
+      return value;
+    }
+    return `images/${project.id}/${value}`;
+  }
+
   function createMediaMarkup(project, index) {
-    if (project.image) {
-      return `<img src="${escapeHtml(project.image)}" alt="Prévia do site ${escapeHtml(project.title)}" loading="lazy" />`;
+    const resolvedImage = resolveProjectImage(project, project.image);
+    if (resolvedImage) {
+      return `<img src="${escapeHtml(resolvedImage)}" alt="Prévia do site ${escapeHtml(project.title)}" loading="lazy" />`;
     }
     return `
       <div class="card-placeholder" aria-hidden="true">
@@ -279,7 +290,12 @@
     lastFocused = document.activeElement;
 
     const rawGallery = Array.isArray(project.gallery)
-      ? project.gallery.filter((item) => item && item.src)
+      ? project.gallery
+          .filter((item) => item && item.src)
+          .map((item) => ({
+            ...item,
+            src: resolveProjectImage(project, item.src)
+          }))
       : [];
 
     if (rawGallery.length > 0) {
@@ -287,7 +303,12 @@
       activeGalleryIndex = 0;
       renderGallerySlide();
     } else if (project.image) {
-      activeGallery = [{ src: project.image, caption: project.tagline || project.title || "" }];
+      activeGallery = [
+        {
+          src: resolveProjectImage(project, project.image),
+          caption: project.tagline || project.title || ""
+        }
+      ];
       activeGalleryIndex = 0;
       renderGallerySlide();
     } else {

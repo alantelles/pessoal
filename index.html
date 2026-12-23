@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alan Telles — Portfólio Pessoal</title>
+  <meta name="description" content="Portfólio pessoal com um breve resumo e lista de sites desenvolvidos." />
+
+  <!-- Fontes elegantes com fallback nativo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="site-header">
+      <a href="#inicio" class="brand" id="brand-link">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="site-brand">alan.dev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Sites</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <!-- Apresentação / Resumo -->
+      <section class="hero" id="sobre" aria-labelledby="hero-title">
+        <div class="hero-main">
+          <p class="eyebrow" id="hero-eyebrow">Portfólio &amp; Arquivo</p>
+          <h1 class="hero-title" id="hero-title">
+            Sites feitos com foco em simplicidade e boa leitura.
+          </h1>
+        </div>
+
+        <aside class="hero-bio">
+          <p id="hero-bio-text">
+            Um resumo rápido sobre mim e a coleção de páginas que desenvolvi e mantenho no ar.
+          </p>
+          <div class="hero-links" id="hero-links"></div>
+        </aside>
+      </section>
+
+      <!-- Lista de sites desenvolvidos -->
+      <section class="projects-section" id="projetos" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" id="projects-heading">Sites desenvolvidos</h2>
+            <span class="count-badge" id="projects-count">00</span>
+          </div>
+
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filtrar projetos por tag"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+    </main>
+
+    <!-- Rodapé / Contato -->
+    <footer class="site-footer" id="contato">
+      <div class="footer-left">
+        <p class="footer-name" id="footer-name">Alan Telles</p>
+        <p class="footer-note" id="footer-note">© 2026 · Feito com HTML, CSS e JS puro.</p>
+      </div>
+      <div class="footer-links" id="footer-links"></div>
+    </footer>
+  </div>
+
+  <!-- Modal de detalhes do projeto -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes">
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="modal-media-col">
+        <div class="modal-media-wrap">
+          <div class="modal-media" id="modal-media"></div>
+          <button
+            type="button"
+            class="media-expand-btn"
+            id="media-expand-btn"
+            aria-label="Ampliar imagem"
+            title="Ampliar imagem"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-gallery-bar" id="modal-gallery-bar" hidden>
+          <p class="gallery-caption" id="gallery-caption"></p>
+          <div class="gallery-controls" id="gallery-controls">
+            <button type="button" class="gallery-nav-btn" id="gallery-prev" aria-label="Imagem anterior">‹</button>
+            <span class="mono gallery-counter" id="gallery-counter">1 / 1</span>
+            <button type="button" class="gallery-nav-btn" id="gallery-next" aria-label="Próxima imagem">›</button>
+          </div>
+        </div>
+        <div class="gallery-dots" id="gallery-dots" hidden></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="mono" id="modal-num">01</span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span class="mono" id="modal-year">2026</span>
+          <span class="status-pill" id="modal-status"></span>
+        </div>
+
+        <h3 class="modal-title" id="modal-title">Título do Projeto</h3>
+        <p class="modal-description" id="modal-description"></p>
+
+        <div class="modal-details" id="modal-details"></div>
+
+        <div class="tag-list" id="modal-tags"></div>
+
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox (imagem ampliada) -->
+  <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização ampliada">
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior" hidden>‹</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima imagem" hidden>›</button>
+
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption-bar" id="lightbox-caption-bar" hidden>
+        <span id="lightbox-caption"></span>
+        <span class="mono lightbox-counter" id="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

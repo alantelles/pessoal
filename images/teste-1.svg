@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#1F4D3A" />
+  <rect x="64" y="64" width="1152" height="592" rx="24" fill="#275E47" />
+  <text x="640" y="340" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="600" fill="#EDF2EC">Imagem 01</text>
+  <text x="640" y="405" text-anchor="middle" font-family="ui-monospace, monospace" font-size="28" fill="#B7D8C0">Verde Pinho · Tela inicial</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#3B6B54" />
+  <rect x="64" y="64" width="1152" height="592" rx="24" fill="#467C62" />
+  <text x="640" y="340" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="600" fill="#EDF2EC">Imagem 03</text>
+  <text x="640" y="405" text-anchor="middle" font-family="ui-monospace, monospace" font-size="28" fill="#DCEFE1">Verde Sálvia · Versão mobile</text>
+</svg>

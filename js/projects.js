@@ -31,15 +31,20 @@ const SITE_PROFILE = {
     description: "Descrição mais completa que aparece ao clicar no card.",
     role: "Design e desenvolvimento", // opcional
     image: "capa.png", // apenas o nome do arquivo dentro de images/<id>/ (ou "" para capa automática)
-    // Galeria opcional no modal: cada imagem pode ter uma descrição própria
+    // Galeria opcional no modal: aceita imagens, vídeos locais (.mp4/.webm/.ogg/.mov) ou links do YouTube
     gallery: [
       {
         src: "tela-1.png", // apenas o nome do arquivo dentro de images/<id>/
         caption: "Descrição da primeira imagem (ex: tela inicial)."
       },
       {
-        src: "tela-2.png",
-        caption: "Descrição da segunda imagem (ex: detalhe de uma seção)."
+        src: "demo.mp4", // vídeo local dentro de images/<id>/
+        poster: "tela-1.png", // capa opcional do vídeo antes de dar play
+        caption: "Demonstração em vídeo do funcionamento."
+      },
+      {
+        src: "https://youtu.be/SEU_ID", // ou link do YouTube
+        caption: "Vídeo de apresentação no YouTube."
       }
     ],
     tags: ["HTML", "CSS", "JavaScript"],
@@ -63,6 +68,11 @@ const PROJECTS = [
       {
         src: "mixer.png",
         caption: "Visão geral do mixer multitrack com controles de volume e faixa em tempo real."
+      },
+      {
+        src: "rodando.mp4",
+        poster: "mixer.png",
+        caption: "Demonstração em vídeo do funcionamento do player multitrack."
       },
       {
         src: "editor-projetos.png",

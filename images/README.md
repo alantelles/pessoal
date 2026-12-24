@@ -1,23 +1,24 @@
-# Pasta de imagens
+# Pasta de imagens e vídeos
 
-Organize as imagens criando uma subpasta com o **mesmo `id` do projeto** definido em `../js/projects.js`:
+Organize os arquivos criando uma subpasta com o **mesmo `id` do projeto** definido em `../js/projects.js`:
 
 ```text
 images/
-└── caderno-de-rotas/
-    ├── teste-1.svg
-    ├── teste-2.svg
-    └── teste-3.svg
+└── vamp/
+    ├── mixer.png
+    └── demo.mp4
 ```
 
-Depois, em `../js/projects.js`, basta informar **apenas o nome do arquivo** em `image` e em `gallery`:
+Depois, em `../js/projects.js`, basta informar **apenas o nome do arquivo** em `image` e em `gallery`. O `gallery` aceita fotos, vídeos locais (`.mp4`, `.webm`, `.ogg`, `.mov`) e links do YouTube:
 
 ```js
 {
-  id: "caderno-de-rotas",
-  image: "teste-1.svg",
+  id: "vamp",
+  image: "mixer.png",
   gallery: [
-    { src: "teste-1.svg", caption: "Descrição da primeira imagem." }
+    { src: "mixer.png", caption: "Descrição da primeira imagem." },
+    { src: "demo.mp4", poster: "mixer.png", caption: "Demonstração em vídeo." },
+    { src: "https://youtu.be/SEU_ID", caption: "Vídeo no YouTube." }
   ]
 }
 ```

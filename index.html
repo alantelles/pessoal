@@ -134,17 +134,17 @@
     </div>
   </div>
 
-  <!-- Lightbox (imagem ampliada) -->
-  <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>
+  <!-- Lightbox (imagem ou vídeo ampliado) -->
+  <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Mídia ampliada" hidden>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização ampliada">
       <span aria-hidden="true">×</span>
     </button>
 
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior" hidden>‹</button>
-    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima imagem" hidden>›</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Mídia anterior" hidden>‹</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima mídia" hidden>›</button>
 
     <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-media" id="lightbox-media"></div>
       <figcaption class="lightbox-caption-bar" id="lightbox-caption-bar" hidden>
         <span id="lightbox-caption"></span>
         <span class="mono lightbox-counter" id="lightbox-counter"></span>

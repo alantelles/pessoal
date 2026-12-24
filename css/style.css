@@ -595,6 +595,22 @@ a {
   display: block;
 }
 
+.modal-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0a140f;
+  display: block;
+}
+
+.modal-media iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #0a140f;
+}
+
 .modal-gallery-bar {
   display: flex;
   align-items: flex-start;
@@ -828,8 +844,16 @@ a {
   gap: 14px;
 }
 
-.lightbox-figure img {
+.lightbox-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   max-width: 100%;
+}
+
+.lightbox-figure img,
+.lightbox-figure video {
+  max-width: min(92vw, 1320px);
   max-height: 80vh;
   width: auto;
   height: auto;
@@ -837,6 +861,18 @@ a {
   border-radius: 12px;
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-modal);
+  background: #0a140f;
+}
+
+.lightbox-figure iframe {
+  width: min(92vw, 1200px);
+  aspect-ratio: 16 / 9;
+  max-height: 80vh;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-modal);
+  background: #0a140f;
+  display: block;
 }
 
 .lightbox-caption-bar {

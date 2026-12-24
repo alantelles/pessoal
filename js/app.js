@@ -181,10 +181,63 @@
   const galleryNext = document.getElementById("gallery-next");
   const galleryDots = document.getElementById("gallery-dots");
 
+  function getYouTubeEmbedUrl(url) {
+    if (!url) return "";
+    const value = String(url).trim();
+    const patterns = [
+      /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/i
+    ];
+    for (const pattern of patterns) {
+      const match = value.match(pattern);
+      if (match && match[1]) {
+        return `https://www.youtube.com/embed/${match[1]}?rel=0`;
+      }
+    }
+    return "";
+  }
+
+  function getMediaType(item) {
+    if (!item || !item.src) return "image";
+    if (item.type === "video" || item.type === "image") return item.type;
+    if (getYouTubeEmbedUrl(item.src)) return "youtube";
+    if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(item.src)) return "video";
+    return "image";
+  }
+
+  function buildSlideMediaMarkup(slide, contextLabel) {
+    const type = getMediaType(slide);
+    const altText = escapeHtml(slide.caption || contextLabel);
+
+    if (type === "youtube") {
+      const embedUrl = getYouTubeEmbedUrl(slide.src);
+      return `<iframe src="${escapeHtml(embedUrl)}" title="${altText}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
+
+    if (type === "video") {
+      const posterAttr = slide.poster ? ` poster="${escapeHtml(slide.poster)}"` : "";
+      return `<video src="${escapeHtml(slide.src)}"${posterAttr} controls playsinline preload="metadata"></video>`;
+    }
+
+    return `<img src="${escapeHtml(slide.src)}" alt="${altText}" />`;
+  }
+
+  function pauseModalMedia() {
+    modalMedia.querySelectorAll("video").forEach((video) => {
+      video.pause();
+    });
+  }
+
+  function clearLightboxMedia() {
+    lightboxMedia.querySelectorAll("video").forEach((video) => {
+      video.pause();
+    });
+    lightboxMedia.innerHTML = "";
+  }
+
   /* Lightbox */
   const lightbox = document.getElementById("image-lightbox");
   const lightboxClose = document.getElementById("lightbox-close");
-  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxMedia = document.getElementById("lightbox-media");
   const lightboxCaptionBar = document.getElementById("lightbox-caption-bar");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxCounter = document.getElementById("lightbox-counter");
@@ -195,9 +248,9 @@
   let activeGallery = [];
   let activeGalleryIndex = 0;
 
-  function updateExpandableState(canExpand) {
+  function updateExpandableState(canExpand, clickToExpand = canExpand) {
     mediaExpandBtn.hidden = !canExpand;
-    modalMedia.classList.toggle("is-expandable", canExpand);
+    modalMedia.classList.toggle("is-expandable", clickToExpand);
   }
 
   function renderLightboxSlide() {
@@ -207,8 +260,7 @@
     const hasCaption = Boolean(slide.caption && slide.caption.trim());
     const hasMultiple = activeGallery.length > 1;
 
-    lightboxImg.src = slide.src;
-    lightboxImg.alt = slide.caption || `Imagem ampliada ${activeGalleryIndex + 1}`;
+    lightboxMedia.innerHTML = buildSlideMediaMarkup(slide, `Mídia ampliada ${activeGalleryIndex + 1}`);
     lightboxCaption.textContent = hasCaption ? slide.caption : "";
     lightboxCounter.textContent = hasMultiple
       ? `${activeGalleryIndex + 1} / ${activeGallery.length}`
@@ -221,12 +273,14 @@
 
   function openLightbox() {
     if (!activeGallery.length) return;
+    pauseModalMedia();
     renderLightboxSlide();
     lightbox.hidden = false;
     lightboxClose.focus();
   }
 
   function closeLightbox() {
+    clearLightboxMedia();
     lightbox.hidden = true;
     mediaExpandBtn.focus();
   }
@@ -235,10 +289,11 @@
     if (!activeGallery.length) return;
 
     const slide = activeGallery[activeGalleryIndex];
-    modalMedia.innerHTML = `<img src="${escapeHtml(slide.src)}" alt="${escapeHtml(
-      slide.caption || `Imagem ${activeGalleryIndex + 1}`
-    )}" />`;
-    updateExpandableState(true);
+    const type = getMediaType(slide);
+
+    modalMedia.innerHTML = buildSlideMediaMarkup(slide, `Mídia ${activeGalleryIndex + 1}`);
+    // Para imagens, clicar direto na foto também amplia; para vídeos, o clique controla o player.
+    updateExpandableState(true, type === "image");
 
     const hasCaption = Boolean(slide.caption && slide.caption.trim());
     const hasMultiple = activeGallery.length > 1;
@@ -294,7 +349,8 @@
           .filter((item) => item && item.src)
           .map((item) => ({
             ...item,
-            src: resolveProjectImage(project, item.src)
+            src: resolveProjectImage(project, item.src),
+            poster: item.poster ? resolveProjectImage(project, item.poster) : ""
           }))
       : [];
 
@@ -370,6 +426,10 @@
   }
 
   function closeModal() {
+    pauseModalMedia();
+    clearLightboxMedia();
+    lightbox.hidden = true;
+    modalMedia.innerHTML = "";
     modal.hidden = true;
     document.body.style.overflow = "";
     if (lastFocused && typeof lastFocused.focus === "function") {
@@ -381,7 +441,10 @@
   galleryNext.addEventListener("click", () => stepGallery(1));
   mediaExpandBtn.addEventListener("click", openLightbox);
   modalMedia.addEventListener("click", () => {
-    if (activeGallery.length > 0) openLightbox();
+    if (!activeGallery.length) return;
+    if (getMediaType(activeGallery[activeGalleryIndex]) === "image") {
+      openLightbox();
+    }
   });
 
   lightboxClose.addEventListener("click", closeLightbox);
